@@ -1,0 +1,25 @@
+title: 'System Binary Proxy Execution: Mshta (Wazuh-equivalent)'
+id: 40c6dbd5-c1fd-5544-a850-51670bf6cd3f
+status: experimental
+description: 'mshta.exe whose command line carries a URL or an inline vbscript:/javascript: scheme, which is how it is abused
+  to run attacker script without a local file.'
+author: Febrian
+date: 2026/11/15
+tags:
+- attack.defense_evasion
+- attack.t1218.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    OriginalFileName: MSHTA.EXE
+    CommandLine|contains:
+    - http://
+    - https://
+    - 'vbscript:'
+    - 'javascript:'
+  condition: selection
+falsepositives:
+- Legacy internal HTA applications that load from an intranet URL. Allowlist by exact URL or parent process.
+level: high

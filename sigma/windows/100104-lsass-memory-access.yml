@@ -1,0 +1,38 @@
+title: 'OS Credential Dumping: LSASS Memory (Wazuh-equivalent)'
+id: 61a02d26-aec0-5fe7-a3c6-2034eba0074b
+status: experimental
+description: Access to lsass.exe with access masks commonly used to read memory (PROCESS_VM_READ combinations and PROCESS_ALL_ACCESS),
+  excluding a small list of known system and AV processes.
+author: Febrian
+date: 2026/11/15
+tags:
+- attack.credential_access
+- attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: \lsass.exe
+    GrantedAccess:
+    - '0x1010'
+    - '0x1038'
+    - '0x1410'
+    - '0x1438'
+    - '0x143a'
+    - '0x1fffff'
+  filter:
+    SourceImage|endswith:
+    - \MsMpEng.exe
+    - \MpDefenderCoreService.exe
+    - \csrss.exe
+    - \wininit.exe
+    - \services.exe
+    - \svchost.exe
+    - \wmiprvse.exe
+    - \taskmgr.exe
+  condition: selection and not filter
+falsepositives:
+- EDR/AV agents, backup agents and some monitoring tools. The exclusion list is a starting point and must be tuned per environment
+  from real telemetry.
+level: high

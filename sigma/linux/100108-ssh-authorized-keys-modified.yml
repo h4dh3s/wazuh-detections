@@ -1,0 +1,22 @@
+title: 'Account Manipulation: SSH Authorized Keys (Wazuh-equivalent)'
+id: 84bf0145-c035-58a8-a8e0-9aa394c69e91
+status: experimental
+description: Any addition or modification of an authorized_keys or authorized_keys2 file under a .ssh directory.
+author: Febrian
+date: 2026/11/15
+tags:
+- attack.persistence
+- attack.t1098.004
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|endswith:
+    - /.ssh/authorized_keys
+    - /.ssh/authorized_keys2
+  condition: selection
+falsepositives:
+- Provisioning tools (Ansible, cloud-init) and administrators rotating keys. Correlate with change windows or the acting process
+  if whodata is enabled.
+level: high

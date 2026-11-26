@@ -1,0 +1,23 @@
+title: 'System Binary Proxy Execution: Regsvr32 (Wazuh-equivalent)'
+id: 15703c41-620c-54bf-8c5e-06d13f798bd6
+status: experimental
+description: 'regsvr32.exe invoked with /i: pointing at a URL, or with scrobj.dll, the pattern used by the ''Squiblydoo''
+  technique to execute a remote COM scriptlet.'
+author: Febrian
+date: 2026/11/15
+tags:
+- attack.defense_evasion
+- attack.t1218.010
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    OriginalFileName: REGSVR32.EXE
+    CommandLine|contains:
+    - /i:http
+    - scrobj.dll
+  condition: selection
+falsepositives:
+- Rare. Some installers register scrobj.dll; confirm by parent process and path.
+level: high

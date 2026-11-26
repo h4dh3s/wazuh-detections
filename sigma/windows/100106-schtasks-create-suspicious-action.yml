@@ -1,0 +1,37 @@
+title: 'Scheduled Task/Job: Scheduled Task (Wazuh-equivalent)'
+id: 7531d304-34aa-50ef-b11f-57da36255e7c
+status: experimental
+description: schtasks.exe creating a task whose action is a script engine, LOLBin, URL or a user-writable path.
+author: Febrian
+date: 2026/11/15
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    OriginalFileName: schtasks.exe
+  selection_create:
+    CommandLine|contains: /create
+  selection_susp:
+    CommandLine|contains:
+    - powershell
+    - cmd /c
+    - cmd.exe /c
+    - wscript
+    - cscript
+    - mshta
+    - rundll32
+    - regsvr32
+    - \AppData\
+    - \Temp\
+    - \ProgramData\
+    - http://
+    - https://
+  condition: all of selection_*
+falsepositives:
+- Software installers and IT automation that register tasks pointing at ProgramData or cmd /c wrappers. Allowlist by parent
+  image and task name.
+level: high

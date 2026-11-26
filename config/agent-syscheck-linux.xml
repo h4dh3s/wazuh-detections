@@ -1,0 +1,4 @@
+<!-- Add inside <syscheck> in the Linux agent ossec.conf (or via centralized agent.conf) -->
+<directories check_all="yes" realtime="yes">/root/.ssh,/home/*/.ssh</directories>
+<directories check_all="yes" realtime="yes">/etc/cron.d,/etc/cron.hourly,/etc/cron.daily,/etc/cron.weekly,/etc/cron.monthly,/var/spool/cron</directories>
+<directories check_all="yes" realtime="yes">/etc/crontab</directories>

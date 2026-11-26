@@ -1,0 +1,20 @@
+<!-- Custom detections: linux. Rule IDs 100100-100199 reserved for this repo. -->
+<group name="linux,syscheck,custom_detections,">
+
+  <rule id="100108" level="10">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">(?i)/\.ssh/authorized_keys2?$</field>
+    <description>FIM: SSH authorized_keys file added or modified (T1098.004)</description>
+    <mitre><id>T1098.004</id></mitre>
+    <group>attack.t1098.004,custom_detections,</group>
+  </rule>
+
+  <rule id="100109" level="8">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">^(/etc/crontab$|/etc/cron\.(d|hourly|daily|weekly|monthly)/|/var/spool/cron(/crontabs)?/)</field>
+    <description>FIM: cron configuration added or modified (T1053.003)</description>
+    <mitre><id>T1053.003</id></mitre>
+    <group>attack.t1053.003,custom_detections,</group>
+  </rule>
+
+</group>

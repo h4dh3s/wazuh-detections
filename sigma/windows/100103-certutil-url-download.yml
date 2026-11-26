@@ -1,0 +1,26 @@
+title: 'Ingress Tool Transfer: certutil download (Wazuh-equivalent)'
+id: caa4afb7-f529-550b-9dd7-2d4cd9817c15
+status: experimental
+description: certutil.exe with -urlcache or -verifyctl and an HTTP(S) URL, a common living-off-the-land download primitive.
+author: Febrian
+date: 2026/11/15
+tags:
+- attack.command_and_control
+- attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    OriginalFileName: CertUtil.exe
+  selection_cmd:
+    CommandLine|contains:
+    - -urlcache
+    - -verifyctl
+  selection_url:
+    CommandLine|contains: http
+  condition: all of selection_*
+falsepositives:
+- Administrators fetching CRLs or certificates with certutil -urlcache against internal PKI URLs. Allowlist the internal PKI
+  hosts.
+level: high
